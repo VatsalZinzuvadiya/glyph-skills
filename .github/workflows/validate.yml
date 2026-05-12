@@ -1,0 +1,80 @@
+name: validate-skills
+
+on:
+  push:
+    paths:
+      - "skills/**"
+      - ".github/workflows/validate.yml"
+  pull_request:
+    paths:
+      - "skills/**"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install yq
+        run: |
+          sudo wget -qO /usr/local/bin/yq https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64
+          sudo chmod +x /usr/local/bin/yq
+
+      - name: Validate every SKILL.md
+        run: |
+          set -euo pipefail
+          fail=0
+
+          for skill_file in $(find skills -type f -name "SKILL.md"); do
+            folder=$(dirname "$skill_file" | xargs basename)
+
+            # 1. Frontmatter exists between two `---` lines.
+            if ! head -1 "$skill_file" | grep -q '^---$'; then
+              echo "::error file=$skill_file::SKILL.md must start with YAML frontmatter (--- on line 1)"
+              fail=1
+              continue
+            fi
+
+            # 2. Extract frontmatter into a temp file.
+            tmp=$(mktemp)
+            awk '/^---$/{c++; next} c==1' "$skill_file" > "$tmp"
+
+            # 3. `name` matches folder name.
+            name=$(yq '.name' "$tmp")
+            if [ "$name" != "$folder" ]; then
+              echo "::error file=$skill_file::frontmatter name='$name' does not match folder name='$folder'"
+              fail=1
+            fi
+
+            # 4. `description` is non-empty.
+            description=$(yq '.description' "$tmp")
+            if [ -z "$description" ] || [ "$description" = "null" ]; then
+              echo "::error file=$skill_file::frontmatter description is missing or empty"
+              fail=1
+            fi
+
+            rm -f "$tmp"
+          done
+
+          # 5. Cross-skill references in glyph-onboard/SKILL.md must resolve to existing folders.
+          for ref in $(grep -oE '\`(otel-[a-z-]+-style|glyph-[a-z-]+)\`' skills/glyph-onboard/SKILL.md | tr -d '`' | sort -u); do
+            if [ ! -d "skills/$ref" ]; then
+              echo "::error file=skills/glyph-onboard/SKILL.md::reference to skill '$ref' but skills/$ref/ does not exist"
+              fail=1
+            fi
+          done
+
+          # 6. Orchestrator word budget — warn over 4000, fail over 6000.
+          words=$(wc -w < skills/glyph-onboard/SKILL.md)
+          if [ "$words" -gt 6000 ]; then
+            echo "::error file=skills/glyph-onboard/SKILL.md::word count $words exceeds 6000 (target: under 4000)"
+            fail=1
+          elif [ "$words" -gt 4000 ]; then
+            echo "::warning file=skills/glyph-onboard/SKILL.md::word count $words exceeds 4000 target"
+          fi
+
+          if [ "$fail" -ne 0 ]; then
+            exit 1
+          fi
+
+          echo "All skill files passed validation."

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glyph Skills — agent skills for OpenTelemetry onboarding</title>
+    <meta
+      name="description"
+      content="Agent skills for onboarding projects to Glyph. Install OpenTelemetry across every runnable service, then install the Glyph GitHub App so Glyph can open PRs that fix bugs."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23FF8C42'/%3E%3C/svg%3E" />
+    <style>
+      :root {
+        --bg: #0a0e1a;
+        --fg: #f5f1e8;
+        --muted: #9c9caf;
+        --accent: #ff8c42;
+        --border: #1c2238;
+        --card: #11162a;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-feature-settings: "ss01", "cv11";
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+      header { padding: 80px 0 48px; }
+      .logo {
+        font-size: 13px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      h1 {
+        font-size: 44px;
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+        margin: 16px 0 12px;
+        text-wrap: balance;
+      }
+      .lede {
+        font-size: 17px;
+        line-height: 1.55;
+        color: var(--muted);
+        max-width: 620px;
+      }
+      .install {
+        margin-top: 32px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 18px;
+        font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+      .install code { color: var(--fg); }
+      .install button {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .install button:hover { color: var(--fg); border-color: var(--accent); }
+      h2 {
+        font-size: 13px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 600;
+        margin: 64px 0 20px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      @media (max-width: 640px) {
+        .grid { grid-template-columns: 1fr; }
+        h1 { font-size: 34px; }
+        header { padding: 56px 0 32px; }
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 20px;
+      }
+      .card h3 {
+        font-size: 15px;
+        margin: 0 0 6px;
+        font-weight: 600;
+        font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+        color: var(--fg);
+      }
+      .card p {
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--muted);
+        margin: 0;
+      }
+      footer {
+        margin: 96px 0 48px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      footer a { color: var(--muted); }
+      footer a:hover { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo">glyph · skills</div>
+        <h1>Agent skills for onboarding projects to Glyph.</h1>
+        <p class="lede">
+          Ten skills. Install OpenTelemetry across every runnable service in your repo
+          — traces, logs, metrics — then install the Glyph GitHub App so Glyph can
+          open pull requests that fix bugs detected from telemetry.
+        </p>
+        <div class="install" id="install">
+          <code>npx skills add VatsalZinzuvadiya/glyph-skills --all</code>
+          <button onclick="navigator.clipboard.writeText('npx skills add VatsalZinzuvadiya/glyph-skills --all').then(()=>this.textContent='Copied')">Copy</button>
+        </div>
+      </header>
+
+      <h2>Skills</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>glyph-onboard</h3>
+          <p>Orchestrator. Enumerates every service in the repo, installs native OTel, hands off to the GitHub App skill.</p>
+        </div>
+        <div class="card">
+          <h3>glyph-github-app</h3>
+          <p>Installs <code>glyph-bot</code> on the user's repo. Repo selection, permission scopes, verification.</p>
+        </div>
+        <div class="card">
+          <h3>otel-onboarding-style</h3>
+          <p>General OTel taste guide. Native APIs, provider-neutral naming, inlined endpoint + public token. Read first.</p>
+        </div>
+        <div class="card">
+          <h3>otel-nextjs-style</h3>
+          <p>Next.js / Vercel via <code>@vercel/otel</code> in <code>instrumentation.ts</code>. Explicit <code>logRecordProcessor(s)</code>.</p>
+        </div>
+        <div class="card">
+          <h3>otel-python-style</h3>
+          <p>Module-scope tracer/meter, <code>start_as_current_span</code> as decorator and context manager, log bridge via <code>LoggingHandler</code>.</p>
+        </div>
+        <div class="card">
+          <h3>otel-fastapi-style</h3>
+          <p><code>FastAPIInstrumentor.instrument_app</code>. Centralized <code>init_observability(app)</code> before traffic.</p>
+        </div>
+        <div class="card">
+          <h3>otel-livekit-style</h3>
+          <p>Voice-session span across the shutdown callback. LLM turn instrumentation. Session-duration histogram.</p>
+        </div>
+        <div class="card">
+          <h3>otel-expo-style</h3>
+          <p>Expo / React Native. Runtime guards, <code>initObservability()</code> before Sentry, no <code>EXPO_PUBLIC_*</code> env.</p>
+        </div>
+        <div class="card">
+          <h3>otel-supabase-edge-style</h3>
+          <p>Deno-runtime shim. Three signals via <code>EdgeRuntime.waitUntil(flush())</code>.</p>
+        </div>
+        <div class="card">
+          <h3>otel-generic-style</h3>
+          <p>Fallback for Go, Java, Ruby, Rust, .NET, PHP, Elixir, plain Node. Universal rules + per-language pointers.</p>
+        </div>
+      </div>
+
+      <footer>
+        <span>MIT licensed · © Glyph Technologies Pvt Ltd</span>
+        <span>
+          <a href="https://github.com/VatsalZinzuvadiya/glyph-skills">github</a>
+          ·
+          <a href="https://glyph.dev">glyph.dev</a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>
